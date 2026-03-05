@@ -1,40 +1,55 @@
-
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Undress Mini App</title>
+<title>AI Undress</title>
+
 <link rel="stylesheet" href="styles.css">
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 
 <body>
+
 <div class="app">
-  <h1>AI Undress</h1>
 
-  <div class="profile">
-    <div class="avatar"></div>
-    <div>
-      <div id="username">Loading...</div>
-      <div id="userhandle">@...</div>
-    </div>
-  </div>
+<h1>AI Undress</h1>
 
-  <div class="balance-card">
-    Баланс: <span id="balance">0</span> ⭐
-  </div>
+<div class="profile">
+<div class="avatar"></div>
 
-  <button id="add10">Пополнить +10 ⭐</button>
+<div class="user-info">
+<div id="username">Loading...</div>
+<div id="userhandle">@user</div>
+</div>
 
-  <div class="ref">
-    <h3>Реферальная ссылка</h3>
-    <input id="reflink" readonly />
-    <button id="copy">Копировать</button>
-  </div>
+</div>
+
+<div class="balance-card">
+Баланс:
+<span id="balance">0</span> ⭐
+</div>
+
+<button id="add10">
+Пополнить +10 ⭐
+</button>
+
+<div class="ref">
+
+<h3>Реферальная ссылка</h3>
+
+<input id="reflink" readonly>
+
+<button id="copy">
+Копировать
+</button>
+
+</div>
 
 </div>
 
 <script src="app.js"></script>
+
 </body>
 </html>
