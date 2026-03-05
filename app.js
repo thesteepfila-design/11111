@@ -1,45 +1,77 @@
+const tg = window.Telegram?.WebApp;
 
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+if (tg) {
+    tg.ready();
+    tg.expand();
+}
 
-let user = tg.initDataUnsafe?.user;
+// получаем пользователя
+let user = tg?.initDataUnsafe?.user;
 
-if(!user){
+if (!user) {
     user = {
         id: "demo",
         first_name: "Demo User",
         username: "demo"
-    }
+    };
 }
 
-document.getElementById("username").innerText = user.first_name;
-document.getElementById("userhandle").innerText = "@" + (user.username || "user");
+// имя
+const usernameEl = document.getElementById("username");
+if (usernameEl) {
+    usernameEl.innerText = user.first_name;
+}
 
+// username
+const handleEl = document.getElementById("userhandle");
+if (handleEl) {
+    handleEl.innerText = "@" + (user.username || "user");
+}
+
+// баланс
 const balanceKey = "balance_" + user.id;
 
-function getBalance(){
+function getBalance() {
     return Number(localStorage.getItem(balanceKey) || 30);
 }
 
-function setBalance(v){
-    localStorage.setItem(balanceKey,v);
+function setBalance(v) {
+    localStorage.setItem(balanceKey, v);
 }
 
-function render(){
-    document.getElementById("balance").innerText = getBalance();
+function render() {
+    const balanceEl = document.getElementById("balance");
+    if (balanceEl) {
+        balanceEl.innerText = getBalance();
+    }
 }
 
 render();
 
-document.getElementById("add10").onclick = () => {
-    setBalance(getBalance()+10);
-    render();
-};
+// кнопка пополнения
+const addBtn = document.getElementById("add10");
 
+if (addBtn) {
+    addBtn.onclick = () => {
+        setBalance(getBalance() + 10);
+        render();
+    };
+}
+
+// реферальная ссылка
 const ref = "https://t.me/YOUR_BOT?start=" + user.id;
-document.getElementById("reflink").value = ref;
 
-document.getElementById("copy").onclick = () => {
-    navigator.clipboard.writeText(ref);
-};
+const refInput = document.getElementById("reflink");
+if (refInput) {
+    refInput.value = ref;
+}
+
+// копировать ссылку
+const copyBtn = document.getElementById("copy");
+
+if (copyBtn) {
+    copyBtn.onclick = () => {
+        navigator.clipboard.writeText(ref);
+        alert("Ссылка скопирована");
+    };
+}
